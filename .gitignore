@@ -1,0 +1,24 @@
+.DS_Store
+
+# Generated experiment outputs
+data/logs/
+sim/data/logs/
+
+# PX4 build outputs and local logs
+sim/vendor/PX4-Autopilot/build/
+sim/vendor/PX4-Autopilot/log/
+
+# Unreal generated artefacts
+unreal/**/Intermediate/
+unreal/**/Saved/
+unreal/**/Binaries/
+unreal/**/DerivedDataCache/
+
+# Session captures and telemetry logs
+shared/sessions/**
+!shared/sessions/.gitkeep
+!shared/sessions/README.md
+
+# Python cache
+__pycache__/
+*.pyc

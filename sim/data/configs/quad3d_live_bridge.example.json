@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "host": "host.docker.internal",
+  "port": 9900,
+  "stream_rate_hz": 30.0,
+  "coordinate_mode": "sim_zup_rhs_y_left_to_ue_zup_lhs_y_right_v1",
+  "record_telemetry": true,
+  "pace_realtime": true,
+  "stale_timeout_s": 0.25
+}

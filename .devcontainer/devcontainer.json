@@ -1,0 +1,22 @@
+{
+  "name": "drone-twin",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "drone-twin",
+  "runServices": [
+    "drone-twin"
+  ],
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
+}

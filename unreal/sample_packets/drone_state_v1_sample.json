@@ -1,0 +1,32 @@
+{
+  "schema_version": "drone_state.v1",
+  "session_id": "manual_validation_session",
+  "t_sim": 1.25,
+  "frame": 42,
+  "pose": {
+    "x": 1.0,
+    "y": 0.5,
+    "z": 2.0,
+    "roll": 0.05,
+    "pitch": -0.02,
+    "yaw": 0.2
+  },
+  "twist": {
+    "vx": 0.1,
+    "vy": 0.0,
+    "vz": -0.05,
+    "p": 0.02,
+    "q": -0.01,
+    "r": 0.03
+  },
+  "health": {
+    "lambda_1": 1.0,
+    "lambda_2": 1.0,
+    "lambda_3": 0.85,
+    "lambda_4": 1.0
+  },
+  "bias": {
+    "d_phi": 0.0,
+    "d_theta": 0.01
+  }
+}

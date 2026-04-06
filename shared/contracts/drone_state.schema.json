@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drone-twin.local/shared/contracts/drone_state.schema.json",
+  "title": "Drone State Packet",
+  "description": "Canonical sim-to-Unreal state packet for the drone-twin integration layer.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "t_sim",
+    "frame",
+    "pose",
+    "twist"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "drone_state.v1"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "t_sim": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "frame": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pose": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z",
+        "roll",
+        "pitch",
+        "yaw"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "World-frame x position in meters."
+        },
+        "y": {
+          "type": "number",
+          "description": "World-frame y position in meters."
+        },
+        "z": {
+          "type": "number",
+          "description": "World-frame z position in meters."
+        },
+        "roll": {
+          "type": "number",
+          "description": "ZYX Euler roll angle in radians."
+        },
+        "pitch": {
+          "type": "number",
+          "description": "ZYX Euler pitch angle in radians."
+        },
+        "yaw": {
+          "type": "number",
+          "description": "ZYX Euler yaw angle in radians."
+        }
+      },
+      "additionalProperties": false
+    },
+    "twist": {
+      "type": "object",
+      "required": [
+        "vx",
+        "vy",
+        "vz",
+        "p",
+        "q",
+        "r"
+      ],
+      "properties": {
+        "vx": {
+          "type": "number",
+          "description": "World-frame x linear velocity in meters per second."
+        },
+        "vy": {
+          "type": "number",
+          "description": "World-frame y linear velocity in meters per second."
+        },
+        "vz": {
+          "type": "number",
+          "description": "World-frame z linear velocity in meters per second."
+        },
+        "p": {
+          "type": "number",
+          "description": "Body-frame roll rate in radians per second."
+        },
+        "q": {
+          "type": "number",
+          "description": "Body-frame pitch rate in radians per second."
+        },
+        "r": {
+          "type": "number",
+          "description": "Body-frame yaw rate in radians per second."
+        }
+      },
+      "additionalProperties": false
+    },
+    "health": {
+      "type": "object",
+      "required": [
+        "lambda_1",
+        "lambda_2",
+        "lambda_3",
+        "lambda_4"
+      ],
+      "properties": {
+        "lambda_1": {
+          "type": "number"
+        },
+        "lambda_2": {
+          "type": "number"
+        },
+        "lambda_3": {
+          "type": "number"
+        },
+        "lambda_4": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bias": {
+      "type": "object",
+      "required": [
+        "d_phi",
+        "d_theta"
+      ],
+      "properties": {
+        "d_phi": {
+          "type": "number",
+          "description": "Roll-axis structural bias term in simulation torque units."
+        },
+        "d_theta": {
+          "type": "number",
+          "description": "Pitch-axis structural bias term in simulation torque units."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "drone_state.v1",
+      "session_id": "20260402T183045Z_hover_a1b2c3",
+      "t_sim": 1.23,
+      "frame": 123,
+      "pose": {
+        "x": 0.1,
+        "y": -0.02,
+        "z": 1.5,
+        "roll": 0.01,
+        "pitch": -0.03,
+        "yaw": 0.25
+      },
+      "twist": {
+        "vx": 0.0,
+        "vy": 0.1,
+        "vz": -0.02,
+        "p": 0.01,
+        "q": -0.02,
+        "r": 0.03
+      },
+      "health": {
+        "lambda_1": 1.0,
+        "lambda_2": 1.0,
+        "lambda_3": 0.8,
+        "lambda_4": 1.0
+      },
+      "bias": {
+        "d_phi": 0.0,
+        "d_theta": 0.01
+      }
+    }
+  ]
+}

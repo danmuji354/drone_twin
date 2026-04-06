@@ -1,0 +1,14 @@
+{
+  "system_address": "udpin://0.0.0.0:14540",
+  "px4_source_dir": "/workspace/vendor/PX4-Autopilot",
+  "sitl_make_target": "px4_sitl",
+  "sitl_model": "jmavsim",
+  "sitl_headless": true,
+  "sitl_startup_wait_s": 8.0,
+  "connect_timeout_s": 20.0,
+  "state_timeout_s": 5.0,
+  "health_timeout_s": 20.0,
+  "offboard_hold_s": 3.0,
+  "arm_before_offboard": false,
+  "offboard_yaw_deg": 0.0
+}

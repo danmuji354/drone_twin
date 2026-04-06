@@ -1,0 +1,25 @@
+services:
+  drone-twin:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: drone-twin:humble
+    container_name: drone-twin
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      ROS_DISTRO: humble
+      ROS_DOMAIN_ID: "0"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      PX4_SIM_MODEL: gz_x500
+    volumes:
+      - ./src:/workspace/src
+      - ./data:/workspace/data
+      - ./vendor:/workspace/vendor
+      - ../shared:/workspace/shared
+    command: >
+      /bin/bash -lc
+      "source /opt/ros/humble/setup.bash &&
+      mkdir -p /workspace/data/logs /workspace/data/configs /workspace/src/ros2_ws/src /workspace/vendor /workspace/shared/sessions &&
+      tail -f /dev/null"
